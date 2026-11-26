@@ -34,8 +34,8 @@ export default function Navbar() {
         aria-label="Main navigation"
         className={`inline-flex max-w-full items-center gap-1 rounded-full border transition-all duration-300 sm:gap-2 ${
           scrolled
-            ? "border-ink-100 bg-white/85 shadow-[0_8px_30px_rgba(40,40,40,0.12)] backdrop-blur-xl"
-            : "border-ink-100/70 bg-white/70 backdrop-blur-md"
+            ? "border-ink-200 bg-black/80 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            : "border-ink-200/80 bg-black/55 backdrop-blur-md"
         }`}
         style={{ height: scrolled ? 52 : 56, paddingLeft: 8, paddingRight: 8 }}
       >
@@ -76,7 +76,7 @@ export default function Navbar() {
 
         <a
           href="/contact"
-          className="hidden rounded-full bg-ink-900 px-5 py-2 font-body text-sm font-medium text-white shadow-sm transition-all hover:bg-ink-800 lg:inline-flex"
+          className="hidden rounded-full bg-azure-500 px-5 py-2 font-body text-sm font-medium text-white shadow-sm transition-all hover:bg-azure-600 lg:inline-flex"
         >
           Contact
         </a>
@@ -100,7 +100,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen ? (
-        <div className="absolute top-[72px] right-3 left-3 flex animate-fade-up flex-col gap-1 rounded-3xl border border-ink-100 bg-white/95 p-4 shadow-float backdrop-blur-xl sm:right-4 sm:left-4 lg:hidden">
+        <div className="absolute top-[72px] right-3 left-3 flex animate-fade-up flex-col gap-1 rounded-3xl border border-ink-200 bg-milk-100/95 p-4 shadow-float backdrop-blur-xl sm:right-4 sm:left-4 lg:hidden">
           {links.map(([href, label]) => (
             <a
               key={href}
@@ -113,7 +113,7 @@ export default function Navbar() {
           ))}
           <a
             href="/contact"
-            className="mt-2 rounded-xl bg-ink-900 px-4 py-2.5 text-center font-body text-sm font-medium text-white"
+            className="mt-2 rounded-xl bg-azure-500 px-4 py-2.5 text-center font-body text-sm font-medium text-white"
             onClick={() => setMenuOpen(false)}
           >
             Contact

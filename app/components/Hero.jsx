@@ -118,7 +118,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-white pt-24 pb-16 sm:pt-28"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-milk-50 pt-24 pb-16 sm:pt-28"
       aria-label="Hero"
     >
       <GridPattern
@@ -138,21 +138,21 @@ export default function Hero() {
       <div ref={noteA} className="absolute top-[18%] left-[5%] z-10 hidden lg:block">
         <div className="sticky-shadow w-44 -rotate-[5deg] rounded-2xl bg-lemon-200 p-4">
           <Pin color="#ff6e54" />
-          <p className="font-body text-[13px] leading-relaxed text-ink-800">English. Remote. Time zones are fine.</p>
+          <p className="font-body text-[13px] leading-relaxed text-[#282828]">English. Remote. Time zones are fine.</p>
         </div>
       </div>
       <div ref={noteB} className="absolute top-[16%] right-[5%] z-10 hidden lg:block">
-        <div className="sticky-shadow w-52 rotate-[4deg] rounded-2xl bg-azure-100 p-4">
+        <div className="sticky-shadow w-52 rotate-[4deg] rounded-2xl bg-[#ffd4b8] p-4">
           <Pin color="#2bbf5d" />
-          <p className="font-heading text-[15px] text-ink-900">Voice AI</p>
-          <p className="mt-1 font-body text-[13px] text-ink-700">A receptionist that picks up. Then books the call.</p>
+          <p className="font-heading text-[15px] text-[#282828]">Voice AI</p>
+          <p className="mt-1 font-body text-[13px] text-[#3d3d3d]">A receptionist that picks up. Then books the call.</p>
         </div>
       </div>
       <div ref={noteC} className="absolute bottom-[12%] left-[4%] z-10 hidden lg:block">
         <div className="sticky-shadow w-52 -rotate-[3deg] rounded-2xl bg-malachite-100 p-4">
           <Pin color="#7b61ff" />
-          <p className="mb-2 font-heading text-[15px] text-ink-800">Hire me for</p>
-          <ul className="space-y-1 font-body text-[12px] text-ink-700">
+          <p className="mb-2 font-heading text-[15px] text-[#282828]">Hire me for</p>
+          <ul className="space-y-1 font-body text-[12px] text-[#3d3d3d]">
             <li>Websites</li>
             <li>SaaS products</li>
             <li>Automation</li>
@@ -162,8 +162,8 @@ export default function Hero() {
       <div ref={noteD} className="absolute right-[4%] bottom-[12%] z-10 hidden lg:block">
         <div className="sticky-shadow w-48 rotate-[5deg] rounded-2xl bg-amethyst-100 p-4">
           <Pin color="#ecc800" />
-          <p className="font-heading text-[15px] text-ink-800">IndicCore</p>
-          <p className="mt-1 font-body text-[12px] text-ink-600">YourStory VibeCode30 · 2026</p>
+          <p className="font-heading text-[15px] text-[#282828]">IndicCore</p>
+          <p className="mt-1 font-body text-[12px] text-[#3d3d3d]">YourStory VibeCode30 · 2026</p>
         </div>
       </div>
 

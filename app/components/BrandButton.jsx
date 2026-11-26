@@ -3,14 +3,14 @@
 export default function BrandButton({ href, children, onClick, type = "button" }) {
   const className =
     "hero-cta-btn inline-flex max-w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-white transition-all duration-200 active:scale-95 sm:px-8 sm:py-3.5 sm:text-lg";
-  const style = { backgroundColor: "#1283eb", border: "6px solid #c0dfff" };
+  const style = { backgroundColor: "#f97316", border: "6px solid #ffd4b8" };
   const onEnter = (e) => {
-    e.currentTarget.style.borderColor = "#b1d8ff";
-    e.currentTarget.style.backgroundColor = "#1b7aff";
+    e.currentTarget.style.borderColor = "#ffc9a3";
+    e.currentTarget.style.backgroundColor = "#ea580c";
   };
   const onLeave = (e) => {
-    e.currentTarget.style.borderColor = "#c0dfff";
-    e.currentTarget.style.backgroundColor = "#1283eb";
+    e.currentTarget.style.borderColor = "#ffd4b8";
+    e.currentTarget.style.backgroundColor = "#f97316";
   };
 
   const inner = (

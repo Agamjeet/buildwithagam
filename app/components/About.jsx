@@ -25,7 +25,7 @@ export default function About() {
             </p>
           </div>
           <div data-reveal className="flex justify-center">
-            <div className="overflow-hidden rounded-[2rem] border border-ink-100 bg-white p-2 shadow-card">
+            <div className="overflow-hidden rounded-[2rem] border border-ink-100 bg-milk-100 p-2 shadow-card">
               <Image
                 src="/me-4.jpeg"
                 alt="Agam"

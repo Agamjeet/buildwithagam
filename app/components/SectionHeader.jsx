@@ -11,7 +11,7 @@ export default function SectionHeader({
       {(sectionNum || eyebrow) && (
         <div className={`mb-4 flex items-center gap-2 ${align === "center" ? "justify-center" : ""}`}>
           {sectionNum ? (
-            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-200 bg-white font-body text-[10px] leading-none text-ink-500">
+            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-200 bg-milk-100 font-body text-[10px] leading-none text-ink-500">
               {sectionNum}
             </span>
           ) : null}

@@ -53,13 +53,13 @@ export default function ProjectPage({ params }) {
         <h1 className="mt-2 font-heading text-3xl text-ink-900 sm:text-4xl">{project.title}</h1>
         <p className="mt-4 font-body text-base leading-relaxed text-ink-600 sm:text-lg">{plainText(project.description)}</p>
         {project.image ? (
-          <div className="relative mt-8 h-64 overflow-hidden rounded-2xl bg-gray-100">
+          <div className="relative mt-8 h-64 overflow-hidden rounded-2xl bg-milk-200">
             <Image src={project.image} alt={`${project.title} by ${PERSON_NAME}`} fill className="object-contain" />
           </div>
         ) : null}
         <ul className="mt-8 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <li key={tech} className="rounded-full bg-azure-50 px-3 py-1 font-body text-sm text-azure-800">
+            <li key={tech} className="rounded-full bg-azure-50 px-3 py-1 font-body text-sm text-azure-600">
               {tech}
             </li>
           ))}

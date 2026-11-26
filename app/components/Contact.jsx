@@ -29,12 +29,12 @@ function EmailPopup({ onClose }) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-ink-900/40 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="email-popup-title"
-        className="w-full max-w-md rounded-3xl border border-ink-100 bg-white p-6 text-center shadow-float sm:p-8"
+        className="w-full max-w-md rounded-3xl border border-ink-100 bg-milk-100 p-6 text-center shadow-float sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >
         <h3 id="email-popup-title" className="font-heading text-2xl text-ink-900">
@@ -75,12 +75,12 @@ export default function Contact() {
         />
         </div>
         <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-2">
-          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-milk-100 p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
             <h3 className="font-heading text-xl text-ink-900">Email me</h3>
             <p className="mt-2 mb-6 font-body text-sm text-ink-500">Will respond asap</p>
             <BrandButton onClick={() => setEmailOpen(true)}>Send email</BrandButton>
           </div>
-          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-milk-100 p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
             <h3 className="font-heading text-xl text-ink-900">LinkedIn</h3>
             <p className="mt-2 mb-6 font-body text-sm text-ink-500">Let&apos;s network professionally</p>
             <BrandButton href="https://www.linkedin.com/in/agamjeet-padda/">Visit LinkedIn</BrandButton>

@@ -16,7 +16,7 @@ export default function Home() {
     <div className="min-h-screen bg-milk-50">
       <Navbar />
       <Hero />
-      <div className="bg-white">
+      <div className="bg-milk-50">
         <About />
       </div>
       <Skills />

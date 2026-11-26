@@ -10,28 +10,28 @@ const services = [
     title: "Web development",
     line: "A site for a clinic, studio, or company. Services, proof, and a way to book or enquire.",
     cta: "Build a website",
-    tint: "bg-[#f4f9ff]",
+    tint: "bg-azure-50",
     num: "text-azure-500",
   },
   {
     title: "SaaS projects",
     line: "A product people can sign in to. Accounts, the real workflow, and a first version that ships.",
     cta: "Build a product",
-    tint: "bg-[#f7f5ff]",
+    tint: "bg-amethyst-50",
     num: "text-amethyst-500",
   },
   {
     title: "AI / SaaS consultation",
     line: "What to build, what to skip, and which model and stack fit, before a quarter goes into the wrong thing.",
     cta: "Book a consult",
-    tint: "bg-[#fff8f6]",
+    tint: "bg-watermelon-50",
     num: "text-watermelon-500",
   },
   {
     title: "Automation",
     line: "Reminders, support replies, and documents on WhatsApp, Discord, Notion, and calendars.",
     cta: "Automate this",
-    tint: "bg-[#f2fbf5]",
+    tint: "bg-malachite-50",
     num: "text-malachite-600",
   },
 ];
@@ -41,7 +41,7 @@ export default function Services() {
   useSectionReveal(sectionRef);
 
   return (
-    <section ref={sectionRef} id="services" className="scroll-mt-28 bg-white px-4 py-16 sm:px-6 sm:py-20">
+    <section ref={sectionRef} id="services" className="scroll-mt-28 bg-milk-50 px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div data-reveal-header>
         <SectionHeader
@@ -67,10 +67,10 @@ export default function Services() {
           ))}
         </div>
 
-        <article data-reveal className="mt-6 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card sm:mt-8">
+        <article data-reveal className="mt-6 overflow-hidden rounded-3xl border border-ink-100 bg-milk-100 shadow-card sm:mt-8">
           <div className="grid lg:grid-cols-2">
             <div className="relative flex min-h-56 flex-col justify-center bg-azure-50 p-6 sm:min-h-72 sm:p-8">
-              <p className="mb-4 inline-flex w-fit rounded-full border border-azure-200 bg-white px-3 py-1 font-body text-sm font-medium text-azure-700">
+              <p className="mb-4 inline-flex w-fit rounded-full border border-azure-200 bg-milk-50 px-3 py-1 font-body text-sm font-medium text-azure-700">
                 Voice AI
               </p>
               <h3 className="font-heading text-3xl leading-tight tracking-tight text-ink-900 sm:text-4xl">

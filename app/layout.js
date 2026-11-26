@@ -15,7 +15,7 @@ const body = DM_Sans({
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1283eb",
+  themeColor: "#0b0b0b",
 };
 
 export const metadata = {

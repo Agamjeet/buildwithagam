@@ -30,7 +30,7 @@ export default function Skills() {
             <span
               key={skill}
               data-reveal
-              className="rounded-full border border-ink-200 bg-white px-4 py-2 font-body text-sm text-ink-700 shadow-sm transition-transform hover:-translate-y-0.5 sm:px-5 sm:py-2.5"
+              className="rounded-full border border-ink-200 bg-milk-50 px-4 py-2 font-body text-sm text-ink-700 shadow-sm transition-transform hover:-translate-y-0.5 sm:px-5 sm:py-2.5"
             >
               {skill}
             </span>

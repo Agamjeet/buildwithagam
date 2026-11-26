@@ -6,24 +6,24 @@
   --font-body: var(--font-dm), "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
-  --color-ink-900: #282828;
-  --color-ink-800: #3d3d3d;
-  --color-ink-700: #525252;
-  --color-ink-600: #6b6b6b;
-  --color-ink-500: #8a8a8a;
-  --color-ink-400: #ababab;
-  --color-ink-300: #c9c9c9;
-  --color-ink-200: #e3e3e3;
-  --color-ink-100: #f2f2f2;
-  --color-ink-50: #f9f9f9;
+  --color-ink-900: #f6f1ea;
+  --color-ink-800: #e4ddd4;
+  --color-ink-700: #cfc6ba;
+  --color-ink-600: #a89f93;
+  --color-ink-500: #8c8378;
+  --color-ink-400: #6e675e;
+  --color-ink-300: #4a453f;
+  --color-ink-200: #2c2926;
+  --color-ink-100: #2a2623;
+  --color-ink-50: #161412;
 
-  --color-milk-50: #fdfaf6;
-  --color-milk-100: #f8f3ec;
-  --color-milk-200: #f6f1ea;
-  --color-milk-300: #f4eee5;
-  --color-milk-400: #f0e9de;
-  --color-milk-500: #e8ddd0;
-  --color-milk-600: #dccfbf;
+  --color-milk-50: #0b0b0b;
+  --color-milk-100: #141414;
+  --color-milk-200: #1c1c1c;
+  --color-milk-300: #242424;
+  --color-milk-400: #2e2e2e;
+  --color-milk-500: #3a3a3a;
+  --color-milk-600: #4a4a4a;
 
   --color-watermelon-700: #c73d2b;
   --color-watermelon-600: #e04f38;
@@ -32,7 +32,7 @@
   --color-watermelon-300: #ff8f7a;
   --color-watermelon-200: #ffb5a6;
   --color-watermelon-100: #ffd9d3;
-  --color-watermelon-50: #fff0ee;
+  --color-watermelon-50: #2a1410;
 
   --color-malachite-700: #1a8040;
   --color-malachite-600: #22a050;
@@ -41,16 +41,17 @@
   --color-malachite-300: #55cc7d;
   --color-malachite-200: #96dfb0;
   --color-malachite-100: #c8efd6;
-  --color-malachite-50: #eafaf0;
+  --color-malachite-50: #102018;
 
-  --color-azure-700: #0950a8;
-  --color-azure-600: #0c68c8;
-  --color-azure-500: #0f78dc;
-  --color-azure-400: #1283eb;
-  --color-azure-300: #4ba0f0;
-  --color-azure-200: #8ec4f7;
-  --color-azure-100: #c4defb;
-  --color-azure-50: #e8f3fe;
+  --color-azure-800: #c2410c;
+  --color-azure-700: #ea580c;
+  --color-azure-600: #f97316;
+  --color-azure-500: #fb8c2b;
+  --color-azure-400: #ff9d45;
+  --color-azure-300: #ffb070;
+  --color-azure-200: #7a3d1c;
+  --color-azure-100: #4a2818;
+  --color-azure-50: #24150e;
 
   --color-lemon-700: #b89a00;
   --color-lemon-600: #d4b200;
@@ -68,11 +69,11 @@
   --color-amethyst-300: #9d87ff;
   --color-amethyst-200: #c4b5ff;
   --color-amethyst-100: #ded7ff;
-  --color-amethyst-50: #f2efff;
+  --color-amethyst-50: #16122a;
 
-  --shadow-card: 0 2px 8px rgba(40, 40, 40, 0.08);
-  --shadow-raised: 0 4px 16px rgba(40, 40, 40, 0.1);
-  --shadow-float: 0 8px 32px rgba(40, 40, 40, 0.12);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.45);
+  --shadow-raised: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.6);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -87,6 +88,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -164,7 +166,7 @@ h6 {
 }
 
 .footer-border {
-  background: linear-gradient(90deg, #1283eb, #7b61ff, #2bbf5d, #1283eb);
+  background: linear-gradient(90deg, #f97316, #ff6e54, #ecc800, #f97316);
   background-size: 200% 100%;
   animation: border-flow 6s linear infinite;
 }

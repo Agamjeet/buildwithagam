@@ -49,7 +49,7 @@ function ProjectLinks({ project }) {
 
 function FeaturedProject({ project }) {
   return (
-    <article data-reveal className="mb-8 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card">
+    <article data-reveal className="mb-8 overflow-hidden rounded-3xl border border-ink-100 bg-milk-100 shadow-card">
       <div className="grid lg:grid-cols-2">
         <div className="relative flex min-h-64 flex-col justify-center gap-6 bg-azure-50 p-6 text-ink-900 sm:min-h-72 sm:p-8">
           <div
@@ -67,12 +67,12 @@ function FeaturedProject({ project }) {
               </span>
               <span className="font-heading text-lg">{project.title}</span>
             </div>
-            <span className="rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold text-white">
+            <span className="rounded-full bg-azure-500 px-3 py-1 text-xs font-semibold text-white">
               Featured
             </span>
           </div>
           <div className="relative">
-            <p className="mb-4 inline-flex rounded-full bg-white px-3 py-1 font-body text-sm font-medium text-azure-700">
+            <p className="mb-4 inline-flex rounded-full bg-milk-50 px-3 py-1 font-body text-sm font-medium text-azure-700">
               {project.kicker}
             </p>
             <h3 className="font-heading text-3xl leading-tight tracking-tight sm:text-4xl">
@@ -110,35 +110,35 @@ function FeaturedProject({ project }) {
 const featuredAccents = {
   red: {
     border: "border-red-500",
-    panel: "bg-red-50",
+    panel: "bg-red-950",
     mark: "bg-red-600",
     badge: "bg-red-600",
-    kicker: "text-red-700",
+    kicker: "text-red-400",
     muted: "text-red-300",
-    label: "text-red-600",
-    chip: "bg-red-50 text-red-700",
+    label: "text-red-400",
+    chip: "bg-red-950 text-red-300",
     line: "rgba(248,113,113,0.2)",
   },
   blue: {
     border: "border-blue-500",
-    panel: "bg-blue-50",
+    panel: "bg-blue-950",
     mark: "bg-blue-600",
     badge: "bg-blue-600",
-    kicker: "text-blue-700",
+    kicker: "text-blue-300",
     muted: "text-blue-300",
-    label: "text-blue-600",
-    chip: "bg-blue-50 text-blue-700",
+    label: "text-blue-400",
+    chip: "bg-blue-950 text-blue-300",
     line: "rgba(59,130,246,0.2)",
   },
   teal: {
     border: "border-cyan-600",
-    panel: "bg-cyan-50",
+    panel: "bg-cyan-950",
     mark: "bg-cyan-700",
     badge: "bg-cyan-700",
-    kicker: "text-cyan-800",
+    kicker: "text-cyan-300",
     muted: "text-cyan-400",
-    label: "text-cyan-700",
-    chip: "bg-cyan-50 text-cyan-800",
+    label: "text-cyan-400",
+    chip: "bg-cyan-950 text-cyan-300",
     line: "rgba(14,116,144,0.18)",
   },
 };
@@ -147,9 +147,9 @@ function NextFeatured({ project }) {
   const accent = featuredAccents[project.accent] || featuredAccents.blue;
 
   return (
-    <article data-reveal className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card">
+    <article data-reveal className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-milk-100 shadow-card">
       {project.image ? (
-        <div className="relative h-48 overflow-hidden bg-gray-100">
+        <div className="relative h-48 overflow-hidden bg-milk-200">
           <Image
             src={project.image}
             alt={project.title}
@@ -245,10 +245,10 @@ export default function Projects() {
               <div
                 key={project.id}
                 data-reveal
-              className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card transition-shadow hover:shadow-raised"
+              className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-milk-100 shadow-card transition-shadow hover:shadow-raised"
             >
               {/* Project Image */}
-              <div className="h-48 bg-gray-100 overflow-hidden relative">
+              <div className="h-48 bg-milk-200 overflow-hidden relative">
                 {project.image ? (
                   <Image
                     src={project.image}

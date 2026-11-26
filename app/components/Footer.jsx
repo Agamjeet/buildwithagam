@@ -4,12 +4,12 @@ const RESUME =
   "https://drive.google.com/file/d/1zC_cOOF1YzwwJQgd-NTtnMGX6O7qmgH_/view?usp=sharing";
 
 const TICKER = [
-  { t: "Websites", c: "#1283eb" },
+  { t: "Websites", c: "#f97316" },
   { t: "SaaS", c: "#7b61ff" },
   { t: "AI consultation", c: "#2bbf5d" },
   { t: "Automation", c: "#ff6e54" },
   { t: "Voice AI", c: "#ecc800" },
-  { t: "Remote, worldwide", c: "#1283eb" },
+  { t: "Remote, worldwide", c: "#f97316" },
 ];
 
 const links = [
@@ -24,7 +24,7 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative overflow-hidden border-t border-ink-100 bg-white text-ink-600">
+    <footer className="relative overflow-hidden border-t border-ink-100 bg-milk-50 text-ink-600">
       <div className="footer-border h-0.5 w-full" />
 
       <div className="relative overflow-hidden border-b border-ink-100 bg-milk-50 py-3.5">
@@ -79,7 +79,7 @@ export default function Footer() {
               type="button"
               onClick={scrollTop}
               aria-label="Back to top"
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-900 text-white transition-all hover:-translate-y-0.5 hover:bg-azure-500"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-azure-500 text-white transition-all hover:-translate-y-0.5 hover:bg-azure-600"
             >
               ↑
             </button>
