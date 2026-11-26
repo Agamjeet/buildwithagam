@@ -75,14 +75,14 @@ export default function Contact() {
         />
         </div>
         <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-2">
-          <div data-reveal className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
             <h3 className="font-heading text-xl text-ink-900">Email me</h3>
-            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Works from any country</p>
+            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Will respond asap</p>
             <BrandButton onClick={() => setEmailOpen(true)}>Send email</BrandButton>
           </div>
-          <div data-reveal className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+          <div data-reveal className="min-w-0 rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
             <h3 className="font-heading text-xl text-ink-900">LinkedIn</h3>
-            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Let’s network professionally</p>
+            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Let&apos;s network professionally</p>
             <BrandButton href="https://www.linkedin.com/in/agamjeet-padda/">Visit LinkedIn</BrandButton>
           </div>
         </div>

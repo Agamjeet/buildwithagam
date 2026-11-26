@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { projects } from '../lib/projects';
 import { useSectionReveal } from '../lib/useSectionReveal';
@@ -50,13 +49,7 @@ function ProjectLinks({ project }) {
 
 function FeaturedProject({ project }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-      className="mb-8 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card"
-    >
+    <article data-reveal className="mb-8 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card">
       <div className="grid lg:grid-cols-2">
         <div className="relative flex min-h-64 flex-col justify-center gap-6 bg-azure-50 p-6 text-ink-900 sm:min-h-72 sm:p-8">
           <div
@@ -110,7 +103,7 @@ function FeaturedProject({ project }) {
           <ProjectLinks project={project} />
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -154,13 +147,7 @@ function NextFeatured({ project }) {
   const accent = featuredAccents[project.accent] || featuredAccents.blue;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-      className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card"
-    >
+    <article data-reveal className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card">
       {project.image ? (
         <div className="relative h-48 overflow-hidden bg-gray-100">
           <Image
@@ -221,7 +208,7 @@ function NextFeatured({ project }) {
         </div>
         <ProjectLinks project={project} />
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -254,13 +241,10 @@ export default function Projects() {
         ) : null}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-          {otherProjects.map((project, index) => (
-              <motion.div
+          {otherProjects.map((project) => (
+              <div
                 key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+                data-reveal
               className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card transition-shadow hover:shadow-raised"
             >
               {/* Project Image */}
@@ -304,7 +288,7 @@ export default function Projects() {
 
                 <ProjectLinks project={project} />
               </div>
-              </motion.div>
+              </div>
           ))}
         </div>
       </div>

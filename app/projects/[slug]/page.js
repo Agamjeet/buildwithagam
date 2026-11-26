@@ -40,7 +40,7 @@ export default function ProjectPage({ params }) {
 
   return (
     <PageShell>
-      <article className="mx-auto max-w-3xl px-4 pt-28 pb-16 sm:px-6">
+      <article className="mx-auto max-w-3xl px-4 pt-4 pb-16 sm:px-6">
         <Breadcrumbs
           items={[
             { name: "Home", path: "/" },

@@ -18,7 +18,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <PageShell>
-      <div className="bg-white pt-12">
+      <div className="bg-white">
         <About />
       </div>
     </PageShell>

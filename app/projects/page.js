@@ -18,7 +18,7 @@ export const metadata = {
 export default function ProjectsPage() {
   return (
     <PageShell>
-      <div className="bg-milk-50 pt-12">
+      <div className="bg-milk-50">
         <Projects />
       </div>
     </PageShell>

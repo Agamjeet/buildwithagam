@@ -65,22 +65,36 @@ export default function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      if (!reduced) {
-        gsap.from(eyebrowRef.current, { opacity: 0, y: 14, scale: 0.94, duration: 0.5, ease: "back.out(1.6)", delay: 0.05 });
-        gsap.from(headRef.current, { opacity: 0, y: 22, duration: 0.7, ease: "power3.out", delay: 0.12 });
-        gsap.from(subRef.current, { opacity: 0, y: 18, duration: 0.55, ease: "power3.out", delay: 0.3 });
-        gsap.from(ctaRef.current, { opacity: 0, y: 14, duration: 0.45, ease: "power3.out", delay: 0.45 });
+      const intro = [
+        { el: eyebrowRef.current, from: { opacity: 0, y: 14, scale: 0.94 }, duration: 0.5, ease: "back.out(1.6)", delay: 0.05 },
+        { el: headRef.current, from: { opacity: 0, y: 22 }, duration: 0.7, ease: "power3.out", delay: 0.12 },
+        { el: subRef.current, from: { opacity: 0, y: 18 }, duration: 0.55, ease: "power3.out", delay: 0.3 },
+        { el: ctaRef.current, from: { opacity: 0, y: 14 }, duration: 0.45, ease: "power3.out", delay: 0.45 },
+        { el: noteA.current, from: { opacity: 0, x: -50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.55 },
+        { el: noteB.current, from: { opacity: 0, x: 50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.6 },
+        { el: noteC.current, from: { opacity: 0, x: -50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.75 },
+        { el: noteD.current, from: { opacity: 0, x: 50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.8 },
+      ];
 
-        [
-          { el: noteA.current, x: -50, delay: 0.55 },
-          { el: noteB.current, x: 50, delay: 0.6 },
-          { el: noteC.current, x: -50, delay: 0.75 },
-          { el: noteD.current, x: 50, delay: 0.8 },
-        ].forEach(({ el, x, delay }) => {
-          if (!el) return;
-          gsap.from(el, { opacity: 0, x, y: 24, duration: 1.1, ease: "elastic.out(1, 0.62)", delay });
+      intro.forEach(({ el, from, duration, ease, delay }) => {
+        if (!el) return;
+        if (reduced) {
+          gsap.set(el, { opacity: 1, x: 0, y: 0, scale: 1 });
+          return;
+        }
+        gsap.fromTo(el, from, {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          scale: 1,
+          duration,
+          ease,
+          delay,
+          overwrite: true,
         });
-      }
+      });
+
+      if (reduced) return;
 
       [
         { el: noteA.current, speed: -12 },

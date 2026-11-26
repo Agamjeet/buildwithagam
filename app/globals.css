@@ -181,6 +181,10 @@ h6 {
   animation: fadeUp 0.6s var(--ease-out) both;
 }
 
+.is-revealed {
+  animation: fadeUp 0.55s var(--ease-out) both;
+}
+
 .sticky-shadow {
   box-shadow:
     0 18px 40px rgba(40, 40, 40, 0.12),
@@ -200,4 +204,13 @@ h6 {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .footer-border,
+  .animate-fade-up,
+  .hero-cta-btn:hover .hero-cta-arrow {
+    animation: none !important;
+  }
 }
