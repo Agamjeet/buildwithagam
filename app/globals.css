@@ -156,6 +156,16 @@ h6 {
   }
 }
 
+@keyframes hero-bloom {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
 @keyframes border-flow {
   0% {
     background-position: 0% 50%;
@@ -174,6 +184,10 @@ h6 {
 .hero-cta-btn:hover .hero-cta-arrow {
   animation: jello-vertical 0.9s both;
   transform-origin: left;
+}
+
+.hero-bloom {
+  animation: hero-bloom 8s ease-in-out infinite;
 }
 
 .animate-marquee {
@@ -212,7 +226,8 @@ h6 {
   .animate-marquee,
   .footer-border,
   .animate-fade-up,
-  .hero-cta-btn:hover .hero-cta-arrow {
+  .hero-cta-btn:hover .hero-cta-arrow,
+  .hero-bloom {
     animation: none !important;
   }
 }

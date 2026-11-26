@@ -13,11 +13,15 @@ const ROLES = [
   "Tech Enthusiast",
 ];
 
-function Pin({ color }) {
+function HeroGlow() {
   return (
-    <div className="absolute -top-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center">
-      <div className="h-4 w-4 rounded-full shadow" style={{ background: color }} />
-      <div className="h-2 w-[2px] rounded" style={{ background: color }} />
+    <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden>
+      <div className="hero-bloom absolute top-[42%] left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-azure-500/20 blur-3xl sm:h-[34rem] sm:w-[34rem]" />
+      <div className="absolute top-1/2 left-1/2 h-[min(92vw,34rem)] w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-0 rounded-full border border-azure-500/20" />
+        <div className="absolute inset-[12%] rounded-full border border-dashed border-ink-300/70" />
+        <div className="absolute inset-[28%] rounded-full border border-azure-400/15" />
+      </div>
     </div>
   );
 }
@@ -32,10 +36,6 @@ export default function Hero() {
   const headRef = useRef(null);
   const subRef = useRef(null);
   const ctaRef = useRef(null);
-  const noteA = useRef(null);
-  const noteB = useRef(null);
-  const noteC = useRef(null);
-  const noteD = useRef(null);
 
   useEffect(() => {
     const currentRole = ROLES[currentRoleIndex];
@@ -70,10 +70,6 @@ export default function Hero() {
         { el: headRef.current, from: { opacity: 0, y: 22 }, duration: 0.7, ease: "power3.out", delay: 0.12 },
         { el: subRef.current, from: { opacity: 0, y: 18 }, duration: 0.55, ease: "power3.out", delay: 0.3 },
         { el: ctaRef.current, from: { opacity: 0, y: 14 }, duration: 0.45, ease: "power3.out", delay: 0.45 },
-        { el: noteA.current, from: { opacity: 0, x: -50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.55 },
-        { el: noteB.current, from: { opacity: 0, x: 50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.6 },
-        { el: noteC.current, from: { opacity: 0, x: -50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.75 },
-        { el: noteD.current, from: { opacity: 0, x: 50, y: 24 }, duration: 1.1, ease: "elastic.out(1, 0.62)", delay: 0.8 },
       ];
 
       intro.forEach(({ el, from, duration, ease, delay }) => {
@@ -91,22 +87,6 @@ export default function Hero() {
           ease,
           delay,
           overwrite: true,
-        });
-      });
-
-      if (reduced) return;
-
-      [
-        { el: noteA.current, speed: -12 },
-        { el: noteB.current, speed: -8 },
-        { el: noteC.current, speed: -6 },
-        { el: noteD.current, speed: -5 },
-      ].forEach(({ el, speed }) => {
-        if (!el) return;
-        gsap.to(el, {
-          y: speed * 10,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
         });
       });
     }, sectionRef);
@@ -132,40 +112,10 @@ export default function Hero() {
           [15, 10],
           [7, 12],
         ]}
-        className="inset-x-0 inset-y-[-20%] h-[140%] fill-ink-200/40 stroke-ink-200/60 [mask-image:radial-gradient(700px_circle_at_center,white,transparent)]"
+        className="inset-x-0 inset-y-[-20%] h-[140%] fill-azure-200/30 stroke-ink-200/70 [mask-image:radial-gradient(700px_circle_at_center,white,transparent)]"
       />
 
-      <div ref={noteA} className="absolute top-[18%] left-[5%] z-10 hidden lg:block">
-        <div className="sticky-shadow w-44 -rotate-[5deg] rounded-2xl bg-lemon-200 p-4">
-          <Pin color="#ff6e54" />
-          <p className="font-body text-[13px] leading-relaxed text-[#282828]">English. Remote. Time zones are fine.</p>
-        </div>
-      </div>
-      <div ref={noteB} className="absolute top-[16%] right-[5%] z-10 hidden lg:block">
-        <div className="sticky-shadow w-52 rotate-[4deg] rounded-2xl bg-[#ffd4b8] p-4">
-          <Pin color="#2bbf5d" />
-          <p className="font-heading text-[15px] text-[#282828]">Voice AI</p>
-          <p className="mt-1 font-body text-[13px] text-[#3d3d3d]">A receptionist that picks up. Then books the call.</p>
-        </div>
-      </div>
-      <div ref={noteC} className="absolute bottom-[12%] left-[4%] z-10 hidden lg:block">
-        <div className="sticky-shadow w-52 -rotate-[3deg] rounded-2xl bg-malachite-100 p-4">
-          <Pin color="#7b61ff" />
-          <p className="mb-2 font-heading text-[15px] text-[#282828]">Hire me for</p>
-          <ul className="space-y-1 font-body text-[12px] text-[#3d3d3d]">
-            <li>Websites</li>
-            <li>SaaS products</li>
-            <li>Automation</li>
-          </ul>
-        </div>
-      </div>
-      <div ref={noteD} className="absolute right-[4%] bottom-[12%] z-10 hidden lg:block">
-        <div className="sticky-shadow w-48 rotate-[5deg] rounded-2xl bg-amethyst-100 p-4">
-          <Pin color="#ecc800" />
-          <p className="font-heading text-[15px] text-[#282828]">IndicCore</p>
-          <p className="mt-1 font-body text-[12px] text-[#3d3d3d]">YourStory VibeCode30 · 2026</p>
-        </div>
-      </div>
+      <HeroGlow />
 
       <div className="relative z-20 mx-auto max-w-3xl px-4 text-center sm:px-6">
         <div ref={eyebrowRef} className="mb-6 inline-flex items-center gap-2 rounded-full border border-azure-200 bg-azure-50 px-3.5 py-1">
