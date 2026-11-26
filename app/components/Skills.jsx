@@ -1,45 +1,42 @@
-'use client';
+"use client";
 
-import GsapButton from "./GsapButton";
-import AnimatedBackground from "./AnimatedBackground";
+import { useRef } from "react";
+import SectionHeader from "./SectionHeader";
+import { useSectionReveal } from "../lib/useSectionReveal";
+
+const skills = [
+  "Python",
+  "Machine Learning",
+  "Deep Learning",
+  "Natural Language Processing",
+  "Next.js",
+  "Data Analysis",
+  "SQL",
+  "Cloud (AWS / Azure / GCP)",
+];
 
 export default function Skills() {
-  const skills = [
-    { name: 'Python', fillColor: '#60a5fa', textColor: '#1e40af' },
-    { name: 'Machine Learning', fillColor: '#a78bfa', textColor: '#5b21b6' },
-    { name: 'Deep Learning', fillColor: '#22d3ee', textColor: '#0e7490' },
-    { name: 'Natural Language Processing', fillColor: '#34d399', textColor: '#047857' },
-    { name: 'NextJS', fillColor: '#fbbf24', textColor: '#92400e'},
-    { name: 'Data Analysis', fillColor: '#f87171', textColor: '#991b1b' },
-    { name: 'SQL', fillColor: '#f472b6', textColor: '#be185d' },
-    { name: 'Cloud Computing (AWS/Azure/GCP)', fillColor: '#818cf8', textColor: '#3730a3' }
-  ];
+  const sectionRef = useRef(null);
+  useSectionReveal(sectionRef);
 
   return (
-    <section id="skills" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-br from-blue-400 via-blue-500 to-indigo-600 py-20">
-      <AnimatedBackground />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4 text-white">Skills</h2>
+    <section ref={sectionRef} id="skills" className="relative scroll-mt-28 bg-milk-100 px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div data-reveal-header>
+          <SectionHeader sectionNum="02" eyebrow="Stack" heading="Skills" subtitle="What I actually use on client work." />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
           {skills.map((skill) => (
-            <div key={skill.name} className="flex justify-center">
-              <GsapButton
-                text={skill.name}
-                startColor={skill.fillColor}
-                fillColor="#3b82f6"
-                textColor={skill.textColor}
-                fillTextColor="#ffffff"
-                size="large"
-              />
-            </div>
+            <span
+              key={skill}
+              data-reveal
+              className="rounded-full border border-ink-200 bg-white px-4 py-2 font-body text-sm text-ink-700 shadow-sm transition-transform hover:-translate-y-0.5 sm:px-5 sm:py-2.5"
+            >
+              {skill}
+            </span>
           ))}
         </div>
       </div>
     </section>
   );
 }
-
-

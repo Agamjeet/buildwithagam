@@ -1,21 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Outfit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const heading = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = DM_Sans({
+  variable: "--font-dm",
   subsets: ["latin"],
 });
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#36d1dc",
+  themeColor: "#1283eb",
 };
 
 export const metadata = {
@@ -103,7 +103,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" className="scroll-smooth">
+    <html lang="en" data-theme="light" className={`scroll-smooth ${heading.variable} ${body.variable}`}>
       <head>
         <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -183,7 +183,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="font-body antialiased"
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-WQJB525GER"

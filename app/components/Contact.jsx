@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import GsapButton from "./GsapButton";
-import AnimatedBackground from "./AnimatedBackground";
+import BrandButton from "./BrandButton";
+import SectionHeader from "./SectionHeader";
+import { useSectionReveal } from "../lib/useSectionReveal";
 
 const EMAIL = "paddaagamjeetsingh@gmail.com";
 
@@ -28,40 +29,26 @@ function EmailPopup({ onClose }) {
   };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/50 p-4"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-ink-900/40 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="email-popup-title"
-        className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl"
+        className="w-full max-w-md rounded-3xl border border-ink-100 bg-white p-6 text-center shadow-float sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >
-        <h3 id="email-popup-title" className="text-2xl font-bold text-gray-800">
+        <h3 id="email-popup-title" className="font-heading text-2xl text-ink-900">
           Email me
         </h3>
-        <p className="mt-4 break-all text-lg font-semibold text-blue-700 select-all">
-          {EMAIL}
-        </p>
+        <p className="mt-4 select-all font-body text-base font-semibold break-all text-azure-600 sm:text-lg">{EMAIL}</p>
         <div className="mt-6 flex justify-center">
-          <GsapButton
-            text="Open mail app"
-            startColor="#dbeafe"
-            fillColor="#3b82f6"
-            textColor="#1d4ed8"
-            fillTextColor="#ffffff"
-            onClick={() => {
-              window.location.href = `mailto:${EMAIL}`;
-            }}
-          />
+          <BrandButton href={`mailto:${EMAIL}`}>Open mail app</BrandButton>
         </div>
-        <div className="mt-4 flex items-center justify-center gap-4 text-sm">
-          <button type="button" onClick={copyEmail} className="font-semibold text-blue-700">
+        <div className="mt-4 flex items-center justify-center gap-4 font-body text-sm">
+          <button type="button" onClick={copyEmail} className="font-semibold text-azure-600">
             {copied ? "Copied" : "Copy email"}
           </button>
-          <button type="button" onClick={onClose} className="text-gray-500">
+          <button type="button" onClick={onClose} className="text-ink-500">
             Close
           </button>
         </div>
@@ -73,60 +60,33 @@ function EmailPopup({ onClose }) {
 
 export default function Contact() {
   const [emailOpen, setEmailOpen] = useState(false);
+  const sectionRef = useRef(null);
+  useSectionReveal(sectionRef);
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-br from-blue-400 via-blue-500 to-indigo-600 py-20">
-      <AnimatedBackground />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-3 text-white">Let&apos;s Connect</h2>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto">
-            Clients anywhere in the world. English. A short email is enough to start.
-          </p>
+    <section ref={sectionRef} id="contact" className="relative scroll-mt-28 bg-milk-100 px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div data-reveal-header>
+        <SectionHeader
+          sectionNum="05"
+          eyebrow="Contact"
+          heading="Let's connect."
+          subtitle="Clients anywhere in the world. English. A short email is enough to start."
+        />
         </div>
-
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <div className="card border border-white/20 bg-white/10 shadow-xl backdrop-blur-md">
-            <div className="card-body items-center text-center">
-              <h3 className="card-title mb-2 text-white">Email Me</h3>
-              <p className="mb-4 text-sm text-white/70">
-                Works from any country
-              </p>
-              <GsapButton
-                text="Send Email"
-                startColor="#ffffff"
-                fillColor="#3b82f6"
-                textColor="#3b82f6"
-                fillTextColor="#ffffff"
-                onClick={() => setEmailOpen(true)}
-              />
-            </div>
+        <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-2">
+          <div data-reveal className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+            <h3 className="font-heading text-xl text-ink-900">Email me</h3>
+            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Works from any country</p>
+            <BrandButton onClick={() => setEmailOpen(true)}>Send email</BrandButton>
           </div>
-
-          <div className="card border border-white/20 bg-white/10 shadow-xl backdrop-blur-md">
-            <div className="card-body items-center text-center">
-              <h3 className="card-title mb-2 text-white">Connect on LinkedIn</h3>
-              <p className="mb-4 text-sm text-white/70">
-                Let&apos;s network professionally
-              </p>
-              <a href="https://www.linkedin.com/in/agamjeet-padda/" target="_blank" rel="noopener noreferrer">
-                <GsapButton
-                  text="Visit LinkedIn"
-                  startColor="#ffffff"
-                  fillColor="#0a66c2"
-                  textColor="#0a66c2"
-                  fillTextColor="#ffffff"
-                  onClick={() => {
-                    window.open("https://www.linkedin.com/in/agamjeet-padda/", "_blank", "noopener,noreferrer");
-                  }}
-                />
-              </a>
-            </div>
+          <div data-reveal className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-raised sm:p-8">
+            <h3 className="font-heading text-xl text-ink-900">LinkedIn</h3>
+            <p className="mt-2 mb-6 font-body text-sm text-ink-500">Let’s network professionally</p>
+            <BrandButton href="https://www.linkedin.com/in/agamjeet-padda/">Visit LinkedIn</BrandButton>
           </div>
         </div>
       </div>
-
       {emailOpen ? <EmailPopup onClose={() => setEmailOpen(false)} /> : null}
     </section>
   );

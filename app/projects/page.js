@@ -18,12 +18,8 @@ export const metadata = {
 export default function ProjectsPage() {
   return (
     <PageShell>
-      <div className="bg-gray-50 py-8">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-6xl">
-            <Projects />
-          </div>
-        </div>
+      <div className="bg-milk-50 pt-12">
+        <Projects />
       </div>
     </PageShell>
   );

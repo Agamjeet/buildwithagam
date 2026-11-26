@@ -1,9 +1,10 @@
 'use client';
 
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import RadialFillButton from './GsapButton';
 import { projects } from '../lib/projects';
+import { useSectionReveal } from '../lib/useSectionReveal';
 
 
 // Helper function to render description with highlights
@@ -27,34 +28,22 @@ const renderDescription = (description) => {
 
 function ProjectLinks({ project }) {
   return (
-    <div className="mt-auto flex flex-wrap items-center gap-3">
+    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-sm font-medium">
       {project.slug ? (
-        <a href={`/projects/${project.slug}`} className="text-sm font-semibold text-blue-700 underline underline-offset-4">
+        <a href={`/projects/${project.slug}`} className="text-azure-600 underline decoration-azure-200 underline-offset-4">
           Case study
         </a>
       ) : null}
-      {project.github && (
-        <RadialFillButton
-          text="GitHub"
-          startColor="#f8f9fa"
-          fillColor="#24292e"
-          textColor="#24292e"
-          fillTextColor="#ffffff"
-          size="small"
-          onClick={() => window.open(project.github, '_blank')}
-        />
-      )}
-      {project.live && (
-        <RadialFillButton
-          text="Live Demo"
-          startColor="#f8f9fa"
-          fillColor="#0066cc"
-          textColor="#0066cc"
-          fillTextColor="#ffffff"
-          size="small"
-          onClick={() => window.open(project.live, '_blank')}
-        />
-      )}
+      {project.github ? (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-ink-700 hover:text-ink-900">
+          GitHub
+        </a>
+      ) : null}
+      {project.live ? (
+        <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-ink-700 hover:text-ink-900">
+          Live
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -66,10 +55,10 @@ function FeaturedProject({ project }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className="mb-10 overflow-hidden rounded-2xl border-4 border-blue-500 bg-white shadow-xl"
+      className="mb-8 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card"
     >
       <div className="grid lg:grid-cols-2">
-        <div className="relative flex min-h-72 flex-col justify-center gap-8 bg-[#f7f9fc] p-8 text-gray-900">
+        <div className="relative flex min-h-64 flex-col justify-center gap-6 bg-azure-50 p-6 text-ink-900 sm:min-h-72 sm:p-8">
           <div
             className="pointer-events-none absolute inset-0 opacity-70"
             style={{
@@ -80,39 +69,39 @@ function FeaturedProject({ project }) {
           />
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-azure-500 font-heading text-lg font-bold text-white">
                 {project.mark}
               </span>
-              <span className="text-lg font-semibold">{project.title}</span>
+              <span className="font-heading text-lg">{project.title}</span>
             </div>
-            <span className="rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
+            <span className="rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold text-white">
               Featured
             </span>
           </div>
           <div className="relative">
-            <p className="mb-4 inline-flex rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+            <p className="mb-4 inline-flex rounded-full bg-white px-3 py-1 font-body text-sm font-medium text-azure-700">
               {project.kicker}
             </p>
-            <h3 className="text-4xl font-bold leading-tight tracking-tight">
+            <h3 className="font-heading text-3xl leading-tight tracking-tight sm:text-4xl">
               {project.headline}
-              <span className="block text-gray-400">{project.headlineMuted}</span>
+              <span className="block text-ink-400">{project.headlineMuted}</span>
             </h3>
           </div>
         </div>
 
-        <div className="flex flex-col p-8">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">
+        <div className="flex flex-col p-6 sm:p-8">
+          <p className="mb-2 font-body text-[10px] font-semibold tracking-widest text-azure-600 uppercase">
             Main project
           </p>
-          <h3 className="mb-4 text-3xl font-bold text-gray-800">{project.title}</h3>
-          <div className="mb-6 flex-grow leading-relaxed text-gray-600">
+          <h3 className="mb-4 font-heading text-2xl text-ink-900 sm:text-3xl">{project.title}</h3>
+          <div className="mb-6 flex-grow font-body leading-relaxed text-ink-600">
             {renderDescription(project.description)}
           </div>
           <div className="mb-6 flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-blue-50 px-3 py-1 text-sm text-blue-700"
+                className="rounded-full bg-azure-50 px-3 py-1 font-body text-sm text-azure-700"
               >
                 {tech}
               </span>
@@ -170,7 +159,7 @@ function NextFeatured({ project }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className={`flex h-full flex-col overflow-hidden rounded-2xl border-4 bg-white shadow-xl ${accent.border}`}
+      className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card"
     >
       {project.image ? (
         <div className="relative h-48 overflow-hidden bg-gray-100">
@@ -183,7 +172,7 @@ function NextFeatured({ project }) {
           />
         </div>
       ) : (
-        <div className={`relative flex min-h-48 flex-col justify-center gap-4 p-6 text-gray-900 ${accent.panel}`}>
+        <div className={`relative flex min-h-48 flex-col justify-center gap-4 p-6 text-ink-900 ${accent.panel}`}>
           <div
             className="pointer-events-none absolute inset-0 opacity-70"
             style={{
@@ -196,7 +185,7 @@ function NextFeatured({ project }) {
               <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold text-white ${accent.mark}`}>
                 {project.mark}
               </span>
-              <span className="text-lg font-semibold">{project.title}</span>
+              <span className="font-heading text-lg">{project.title}</span>
             </div>
             <span className={`rounded-full px-3 py-1 text-xs font-semibold text-white ${accent.badge}`}>
               Featured
@@ -204,7 +193,7 @@ function NextFeatured({ project }) {
           </div>
           <div className="relative">
             <p className={`mb-2 text-sm font-medium ${accent.kicker}`}>{project.kicker}</p>
-            <h3 className="text-3xl font-bold leading-tight">
+            <h3 className="font-heading text-2xl leading-tight sm:text-3xl">
               {project.headline}
               <span className={`block ${accent.muted}`}>{project.headlineMuted}</span>
             </h3>
@@ -213,11 +202,11 @@ function NextFeatured({ project }) {
       )}
 
       <div className="flex flex-grow flex-col p-6">
-        <p className={`mb-2 text-sm font-semibold uppercase tracking-wide ${accent.label}`}>
+        <p className={`mb-2 font-body text-[10px] font-semibold tracking-widest uppercase ${accent.label}`}>
           Featured
         </p>
-        <h3 className="mb-3 text-2xl font-bold text-gray-800">{project.title}</h3>
-        <div className="mb-4 flex-grow leading-relaxed text-gray-600">
+        <h3 className="mb-3 font-heading text-xl text-ink-900 sm:text-2xl">{project.title}</h3>
+        <div className="mb-4 flex-grow font-body leading-relaxed text-ink-600">
           {renderDescription(project.description)}
         </div>
         <div className="mb-6 flex flex-wrap gap-2">
@@ -237,16 +226,19 @@ function NextFeatured({ project }) {
 }
 
 export default function Projects() {
+  const sectionRef = useRef(null);
+  useSectionReveal(sectionRef);
   const featured = projects.find((project) => project.featured === "main");
   const nextFeatured = projects.filter((project) => project.featured === "next");
   const otherProjects = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="scroll-mt-24 py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-gray-800">My Projects</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+    <section ref={sectionRef} id="projects" className="scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div data-reveal-header className="mb-10">
+          <p className="mb-4 font-body text-[10px] tracking-widest text-ink-400 uppercase">04 · Work</p>
+          <h2 className="font-heading text-3xl text-ink-900 sm:text-5xl">Projects</h2>
+          <p className="mt-4 max-w-lg font-body text-sm text-ink-500 sm:text-base">
             Here are some of the projects I&apos;ve worked on recently.
           </p>
         </div>
@@ -269,17 +261,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className={`bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col ${
-                project.id === 1 ? 'border-4 border-blue-500 hover:border-purple-500' :
-                project.id === 2 ? 'border-4 border-indigo-500 hover:border-indigo-600' :
-                project.id === 3 ? 'border-4 border-emerald-500 hover:border-emerald-600' :
-                project.id === 4 ? 'border-4 border-green-500 hover:border-green-600' :
-                project.id === 5 ? 'border-4 border-orange-500 hover:border-orange-600' :
-                project.id === 6 ? 'border-4 border-amber-500 hover:border-amber-600' :
-                project.id === 7 ? 'border-4 border-cyan-500 hover:border-cyan-600' :
-                project.id === 8 ? 'border-4 border-red-500 hover:border-red-600' :
-                'border-2 border-gray-200'
-              }`}
+              className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card transition-shadow hover:shadow-raised"
             >
               {/* Project Image */}
               <div className="h-48 bg-gray-100 overflow-hidden relative">
@@ -303,8 +285,8 @@ export default function Projects() {
 
               {/* Project Content */}
               <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-gray-800 mb-3">{project.title}</h3>
-                <div className="text-gray-600 mb-4 leading-relaxed flex-grow">
+                <h3 className="mb-3 font-heading text-xl text-ink-900">{project.title}</h3>
+                <div className="mb-4 flex-grow font-body leading-relaxed text-ink-600">
                   {renderDescription(project.description)}
                 </div>
                 
@@ -313,7 +295,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span 
                       key={tech} 
-                      className="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full"
+                      className="rounded-full bg-milk-100 px-3 py-1 font-body text-sm text-ink-700"
                     >
                       {tech}
                     </span>

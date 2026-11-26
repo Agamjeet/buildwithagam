@@ -1,35 +1,38 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
+import SectionHeader from "./SectionHeader";
+import { useSectionReveal } from "../lib/useSectionReveal";
 
 export default function About() {
+  const sectionRef = useRef(null);
+  useSectionReveal(sectionRef);
+
   return (
-    <section id="about" className="relative scroll-mt-24">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4 text-gray-800">About Me</h2>
+    <section ref={sectionRef} id="about" className="relative scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div data-reveal-header>
+          <SectionHeader sectionNum="01" eyebrow="About" heading="I'm Agam." headingAccent="I run buildwithagam." />
         </div>
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <p className="text-lg leading-relaxed text-gray-700">
-              I&apos;m <strong>Agam</strong>. I run <strong>buildwithagam</strong>.
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal className="space-y-5 font-body text-base leading-relaxed text-ink-600 sm:text-lg">
+            <p>
+              I&apos;m an AI engineer and freelance developer. I work remotely with clients worldwide — startups, clinics, and companies that need a site, a product, automation, or a voice receptionist that books calls.
             </p>
-            <p className="text-lg leading-relaxed text-gray-700">
-              I&apos;m an AI engineer and freelance developer. I work remotely with clients
-              worldwide — startups, clinics, and companies that need a site, a product,
-              automation, or a voice receptionist that books calls.
-            </p>
-            <p className="text-lg leading-relaxed text-gray-700">
-              English is the working language. Time zones are fine. Email is enough to start.
-              Specializing in AI, data science, and software development, I focus on automating
-              complex tasks and shipping the thing your team can actually use.
+            <p>
+              English is the working language. Time zones are fine. Email is enough to start. I focus on automating complex tasks and shipping the thing your team can actually use.
             </p>
           </div>
-          <div className="flex justify-center">
-            <div className="avatar">
-              <div className="w-64 rounded-full ring ring-blue-500 ring-offset-4 ring-offset-white overflow-hidden shadow-2xl">
-                <Image src="/me-4.jpeg" alt="Agam" width={256} height={256} className="h-64 w-64 object-cover object-[center_20%]" />
-              </div>
+          <div data-reveal className="flex justify-center">
+            <div className="overflow-hidden rounded-[2rem] border border-ink-100 bg-white p-2 shadow-card">
+              <Image
+                src="/me-4.jpeg"
+                alt="Agam"
+                width={320}
+                height={320}
+                className="h-56 w-56 rounded-[1.5rem] object-cover object-[center_20%] sm:h-72 sm:w-72"
+              />
             </div>
           </div>
         </div>
@@ -37,5 +40,3 @@ export default function About() {
     </section>
   );
 }
-
-

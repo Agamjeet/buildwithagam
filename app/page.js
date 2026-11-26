@@ -13,20 +13,16 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-base-100">
+    <div className="min-h-screen bg-milk-50">
       <Navbar />
       <Hero />
-      <div className="bg-white py-20">
+      <div className="bg-white">
         <About />
       </div>
       <Skills />
       <Services />
-      <div className="bg-gray-50 py-20">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-6xl">
-            <Projects />
-          </div>
-        </div>
+      <div className="bg-milk-50">
+        <Projects />
       </div>
       <Contact />
       <Footer />

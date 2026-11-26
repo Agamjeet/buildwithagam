@@ -13,16 +13,16 @@ export default function Breadcrumbs({ items }) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-500">
+    <nav aria-label="Breadcrumb" className="mb-8 font-body text-sm text-ink-500">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ol className="flex flex-wrap gap-2">
         {items.map((item, index) => (
           <li key={item.path} className="flex items-center gap-2">
             {index > 0 ? <span aria-hidden="true">/</span> : null}
             {index === items.length - 1 ? (
-              <span className="text-gray-800">{item.name}</span>
+              <span className="text-ink-800">{item.name}</span>
             ) : (
-              <a href={item.path} className="hover:text-blue-700">
+              <a href={item.path} className="hover:text-azure-600">
                 {item.name}
               </a>
             )}
