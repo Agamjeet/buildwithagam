@@ -69,10 +69,10 @@ export const metadata = {
     siteName: "buildwithagam",
     images: [
       {
-        url: "/me-4.jpeg",
-        width: 1563,
-        height: 1600,
-        alt: "Agamjeet Singh Padda",
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "buildwithagam — Agamjeet Singh Padda. Websites, SaaS, AI, and voice.",
       },
     ],
     locale: "en_US",
@@ -82,7 +82,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "buildwithagam | Agamjeet Singh Padda (Agam)",
     description: "Websites, SaaS, AI consultation, automation, and voice AI for clients worldwide.",
-    images: ["/me-4.jpeg"],
+    images: ["/opengraph-image"],
     creator: "@Agam_io",
   },
   icons: {
